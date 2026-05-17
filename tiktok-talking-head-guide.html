@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b3261e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cut30 Guide">
+<title>The Complete Talking-Head Playbook for Riftbound</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+<style>
+:root {
+  --bg: #fdfcf9;
+  --fg: #1d1d1f;
+  --muted: #6b6b70;
+  --accent: #b3261e;
+  --accent-soft: #fdecec;
+  --border: #e5e3dd;
+  --code-bg: #f4f1ea;
+  --table-stripe: #f7f5ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15161a;
+    --fg: #ececec;
+    --muted: #9a9aa2;
+    --accent: #ff6b5e;
+    --accent-soft: #2a1817;
+    --border: #2a2b31;
+    --code-bg: #1d1e23;
+    --table-stripe: #1a1b20;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px 96px;
+}
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 1.8em 0 0.6em;
+}
+h1 {
+  font-size: 1.9em;
+  margin-top: 0.4em;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.45em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25em;
+}
+h3 { font-size: 1.18em; color: var(--accent); }
+h4 { font-size: 1.0em; }
+p { margin: 0.7em 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0.25em 0; }
+strong { color: var(--fg); }
+em { color: var(--muted); }
+code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+pre {
+  background: var(--code-bg);
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+pre code { background: transparent; padding: 0; }
+blockquote {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-radius: 0 6px 6px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.92em;
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+th, td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+th { background: var(--accent-soft); font-weight: 600; }
+tr:nth-child(even) td { background: var(--table-stripe); }
+
+/* Floating TOC button + drawer */
+#toc-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#toc-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 86%;
+  max-width: 340px;
+  height: 100%;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0,0,0,0.2);
+  padding: 22px 18px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 99;
+}
+#toc-drawer.open { transform: translateX(0); }
+#toc-drawer h3 { margin-top: 0; color: var(--accent); }
+#toc-drawer ol, #toc-drawer ul { padding-left: 1.1em; }
+#toc-drawer a { display: block; padding: 6px 0; color: var(--fg); }
+#toc-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 98;
+}
+#toc-backdrop.open { opacity: 1; pointer-events: auto; }
+
+/* "Back to top" subtle */
+#top-btn {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  background: var(--code-bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  z-index: 100;
+}
+#top-btn.show { display: block; }
+
+/* Tweak heading anchor scroll offset for fixed elements */
+:target { scroll-margin-top: 12px; }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .wrap { padding: 18px 14px 96px; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.3em; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1 id="the-complete-talking-head-playbook-for-riftbound">The Complete Talking-Head Playbook for Riftbound</h1>
+<p>A deep-dive course on filming TikTok/Reels in the style of <strong>Oren John, Colin Landforce, Alex Garcia</strong> (the trio behind <em>Cut30</em>) and <strong>NPCFaizan</strong>, adapted specifically for Riftbound content.</p>
+<p>This is structured the way Cut30 actually teaches it: philosophy first, then script, then shoot, then edit. NPCFaizan principles are layered throughout where they diverge.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-the-core-philosophy">The Core Philosophy</a></li>
+<li><a href="#2-the-cut30-framework-in-one-page">The Cut30 Framework in One Page</a></li>
+<li><a href="#3-pre-production-concept--script">Pre-Production: Concept → Script</a></li>
+<li><a href="#4-the-hook-first-3-seconds">The Hook (First 3 Seconds)</a></li>
+<li><a href="#5-retention-architecture-seconds-3end">Retention Architecture (Seconds 3–End)</a></li>
+<li><a href="#6-production-how-to-actually-film">Production: How To Actually Film</a></li>
+<li><a href="#7-do-i-move-locations-every-2-3-sec-or-fix-it-in-edit--the-real-answer">&ldquo;Do I move locations every 2-3 sec or fix it in edit?&rdquo; — The Real Answer</a></li>
+<li><a href="#8-post-production-editing-the-cut30-way">Post-Production: Editing The Cut30 Way</a></li>
+<li><a href="#9-sound-design">Sound Design</a></li>
+<li><a href="#10-on-screen-text">On-Screen Text</a></li>
+<li><a href="#11-the-npcfaizan-layer">The NPCFaizan Layer</a></li>
+<li><a href="#12-applying-all-of-this-to-riftbound">Applying All Of This To Riftbound</a></li>
+<li><a href="#13-common-mistakes-that-kill-retention">Common Mistakes That Kill Retention</a></li>
+<li><a href="#14-the-weekly-production-system">The Weekly Production System</a></li>
+<li><a href="#15-gear-minimum-viable-setup--pro">Gear: Minimum Viable Setup → Pro</a></li>
+<li><a href="#16-posting-captions-thumbnails-analytics">Posting, Captions, Thumbnails, Analytics</a></li>
+</ol>
+<hr />
+<h2 id="1-the-core-philosophy">1. The Core Philosophy</h2>
+<p>Cut30&rsquo;s central thesis: <strong>modern short-form is not &ldquo;filming a video,&rdquo; it&rsquo;s engineering a retention curve.</strong> Every second has a job. Every cut buys you another second of attention.</p>
+<p>The three teachers each emphasize a different leg of the same tripod:</p>
+<ul>
+<li><strong>Oren John</strong> — <em>Visual density.</em> The screen must change constantly. He famously aims for ~30 cuts in a 30-60 second video. A &ldquo;cut&rdquo; is anything that interrupts the pattern: angle change, zoom, B-roll, text pop, sound effect, speed ramp.</li>
+<li><strong>Colin Landforce</strong> — <em>Structural storytelling.</em> He thinks like a writer. Hook, tension, payoff. Open loops. &ldquo;But / Therefore&rdquo; instead of &ldquo;And / Then.&rdquo; If your script reads boring on paper, no editing will save it.</li>
+<li><strong>Alex Garcia</strong> — <em>Systems and native fluency.</em> Make content that <em>belongs</em> on the platform. Studies hooks formulaically, batches production, builds repeatable formats so you&rsquo;re not reinventing every video.</li>
+<li><strong>NPCFaizan</strong> — <em>Character + energy.</em> Becomes a recognizable persona on sight. High BPM delivery. Strong, contrarian opinions. He proves that personality &gt; production value.</li>
+</ul>
+<p>The mental model: <strong>you are competing with someone&rsquo;s thumb.</strong> Every frame is fighting a swipe.</p>
+<hr />
+<h2 id="2-the-cut30-framework-in-one-page">2. The Cut30 Framework in One Page</h2>
+<pre><code>HOOK (0:00 – 0:03)
+   ├─ Visual hook (something weird, kinetic, or unfinished on screen)
+   ├─ Audio hook (a sentence that creates a question)
+   └─ Text hook (on-screen text reinforces or replaces the audio hook)
+
+SETUP (0:03 – 0:08)
+   └─ Pay off enough of the hook to earn trust, then open a new loop
+
+PAYLOAD (0:08 – end of body)
+   └─ Deliver the actual value/joke/take in 2-5 beats
+   └─ Every beat = new visual + new angle/B-roll/text
+   └─ Pattern interrupt at least every 2-3 seconds
+
+PAYOFF / CTA (last 2-4s)
+   └─ Land the punchline, callback, or sharp opinion
+   └─ Optional soft CTA (&quot;follow for more&quot;, or a loop back to the hook)
+</code></pre>
+<p>Internalize this. Every video you make should map cleanly onto these four sections.</p>
+<hr />
+<h2 id="3-pre-production-concept-script">3. Pre-Production: Concept → Script</h2>
+<h3 id="3a-ideas-come-from-inputs-not-vibes">3a. Ideas come from inputs, not vibes</h3>
+<p>All four creators say the same thing: <strong>you can&rsquo;t out-create a thin input diet.</strong> Your idea funnel:</p>
+<ul>
+<li><strong>Comment mines</strong> — read every comment on your last 20 videos and on big Riftbound creators. Top-liked comments are pre-validated hooks.</li>
+<li><strong>Reply videos</strong> — quoting/stitching a comment is its own hook (&ldquo;Someone said Riftbound is just Magic with extra steps. Let me explain why that&rsquo;s wrong.&rdquo;).</li>
+<li><strong>Existing viral formats</strong> — keep a Saved folder on TikTok/IG. Once a week, screenshot 10 videos that hooked <em>you</em> and reverse-engineer why.</li>
+<li><strong>Hot takes</strong> — Colin: &ldquo;If your opinion can&rsquo;t make someone mad, it can&rsquo;t make someone share.&rdquo;</li>
+<li><strong>Newsjacking</strong> — patch notes, set releases, tournament drama, banlist changes. Speed matters; film same day.</li>
+</ul>
+<h3 id="3b-script-structure-write-it-on-paper-first">3b. Script structure — write it on paper first</h3>
+<p>Oren writes every script as a numbered list of beats. One beat = one sentence = one visual change.</p>
+<pre><code>1. HOOK: &quot;If you're losing every Riftbound mirror match, you're playing the wrong unit.&quot;
+2. SETUP: &quot;Most new players auto-pick [Champion X] because it looks cool.&quot;
+3. BEAT 1: &quot;But here's the problem — in the mirror, X is a coin flip.&quot;
+4. BEAT 2: &quot;What you actually want is [Champion Y]…&quot;
+5. BEAT 3: &quot;…because Y counters their counter.&quot;
+6. PAYOFF: &quot;Try it tomorrow. Tell me I'm wrong in the comments.&quot;
+</code></pre>
+<p>Six beats. Six visuals. Roughly 25-35 seconds.</p>
+<h3 id="3c-the-but-therefore-rule-colin">3c. The &ldquo;But / Therefore&rdquo; rule (Colin)</h3>
+<p>Replace every &ldquo;and then&rdquo; in your script with &ldquo;<strong>but</strong>&rdquo; or &ldquo;<strong>therefore</strong>.&rdquo; This forces causality and tension. South Park&rsquo;s writers&rsquo; room rule — Colin teaches it because it works for every narrative form, including a 20-second TikTok.</p>
+<ul>
+<li>❌ &ldquo;I drafted Champion X <em>and then</em> I built X deck <em>and then</em> I played it.&rdquo;</li>
+<li>✅ &ldquo;I drafted Champion X <em>but</em> the meta hates X, <em>therefore</em> I built a deck no one expects.&rdquo;</li>
+</ul>
+<h3 id="3d-open-loops">3d. Open loops</h3>
+<p>Plant questions early; pay them off late. &ldquo;I&rsquo;ve never seen anyone do this with Riftbound, but it works every game — I&rsquo;ll show you in a second.&rdquo; That &ldquo;in a second&rdquo; buys you 10 more seconds of watch time.</p>
+<h3 id="3e-write-how-you-talk">3e. Write how you talk</h3>
+<p>Read your script out loud. If it doesn&rsquo;t sound like a voice memo to a friend, rewrite it. Cut every word that doesn&rsquo;t earn its place. Aim for ~2.5 words per second of video (~150 wpm) — that&rsquo;s natural conversational pace; anything slower drops retention.</p>
+<hr />
+<h2 id="4-the-hook-first-3-seconds">4. The Hook (First 3 Seconds)</h2>
+<p>This is 80% of your performance. Cut30 spends an absurd amount of time here, and so should you.</p>
+<h3 id="4a-hook-three-layers-stacked">4a. Hook = three layers stacked</h3>
+<p>A great hook hits <strong>visual + audio + text</strong> simultaneously:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Job</th>
+<th>Riftbound example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual</td>
+<td>Stop the thumb</td>
+<td>Mid-action shot — you slamming a card on the table, a board mid-combat, a Champion close-up</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Create a question</td>
+<td>&ldquo;This is the most broken combo in Riftbound right now.&rdquo;</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Reinforce for sound-off viewers</td>
+<td>&ldquo;BROKEN — Riftbound combo (banned soon?)&rdquo;</td>
+</tr>
+</tbody>
+</table>
+<p>Roughly 50% of TikTok viewers scroll with sound off for the first second. The text hook is non-negotiable.</p>
+<h3 id="4b-hook-formulas-that-work-alex-garcias-library">4b. Hook formulas that work (Alex Garcia&rsquo;s library)</h3>
+<p>Memorize these. Rotate them so your feed doesn&rsquo;t look formulaic:</p>
+<ol>
+<li><strong>Curiosity gap</strong> — &ldquo;Nobody is talking about this Riftbound interaction.&rdquo;</li>
+<li><strong>Contrarian</strong> — &ldquo;Everyone says [X] is bad. They&rsquo;re wrong.&rdquo;</li>
+<li><strong>Listicle</strong> — &ldquo;3 Riftbound mistakes that are costing you games.&rdquo;</li>
+<li><strong>Negative/loss</strong> — &ldquo;I lost 12 games figuring this out so you don&rsquo;t have to.&rdquo;</li>
+<li><strong>Specificity</strong> — &ldquo;I climbed from Bronze to Diamond in 47 games with this one deck.&rdquo;</li>
+<li><strong>Authority transfer</strong> — &ldquo;A pro told me this and I haven&rsquo;t lost a mirror since.&rdquo;</li>
+<li><strong>POV/scenario</strong> — &ldquo;POV: your opponent slams [Champion X] turn 1.&rdquo;</li>
+<li><strong>Question</strong> — &ldquo;Why is no one playing [Champion Y]?&rdquo;</li>
+<li><strong>Bold claim</strong> — &ldquo;[Champion X] is the best card in the set and it&rsquo;s not close.&rdquo;</li>
+<li><strong>Reaction</strong> — &ldquo;I cannot believe they printed this card.&rdquo;</li>
+</ol>
+<h3 id="4c-the-first-frame-test">4c. The first frame test</h3>
+<p>Pause your video on frame 1. <strong>Is there something visually interesting?</strong> No talking head against a beige wall. Mid-motion, mid-expression, an object in hand, gear on the table, the game state already running.</p>
+<h3 id="4d-dont-waste-seconds-1-2-setting-up">4d. Don&rsquo;t waste seconds 1-2 setting up</h3>
+<p>❌ &ldquo;Hey guys, so today I wanted to talk about…&rdquo;
+✅ &ldquo;[Champion X] just got nerfed and people are missing the actual reason it was broken.&rdquo;</p>
+<hr />
+<h2 id="5-retention-architecture-seconds-3end">5. Retention Architecture (Seconds 3–End)</h2>
+<p>After the hook, retention is a fight against three drop-off curves:</p>
+<ol>
+<li><strong>The 3-second cliff</strong> — viewers who don&rsquo;t get a payoff start scrolling.</li>
+<li><strong>The mid-video sag</strong> — the boring middle.</li>
+<li><strong>The end drop</strong> — they leave before the punchline lands.</li>
+</ol>
+<p>Cut30 counters all three with <strong>micro-payoffs</strong> and <strong>stacked loops.</strong></p>
+<h3 id="5a-micro-payoffs">5a. Micro-payoffs</h3>
+<p>Every 5-7 seconds, deliver something — a fact, a laugh, a visual reveal, a number on screen. Don&rsquo;t make the viewer wait 25 seconds for the only payoff.</p>
+<h3 id="5b-stacked-loops">5b. Stacked loops</h3>
+<p>The moment you close one loop, open another. &ldquo;…and that&rsquo;s why it works. But there&rsquo;s an even better version of this — watch.&rdquo;</p>
+<h3 id="5c-dont-end-loop">5c. Don&rsquo;t end; loop</h3>
+<p>NPCFaizan does this beautifully: his last frame often visually rhymes with his first frame, so the video loops invisibly and the algorithm sees 110%+ watch time.</p>
+<hr />
+<h2 id="6-production-how-to-actually-film">6. Production: How To Actually Film</h2>
+<h3 id="6a-the-shoot-order-oren-actually-uses">6a. The shoot order Oren actually uses</h3>
+<ol>
+<li><strong>Film the talking head once, all the way through, in your best location.</strong> This is your &ldquo;A-roll spine.&rdquo; Don&rsquo;t move locations mid-take just to get a cut.</li>
+<li><strong>Film coverage:</strong> the same script (or just the key lines) from 1-2 alternate angles. This gives you cuts without B-roll.</li>
+<li><strong>Film B-roll separately, at the end.</strong> Hands shuffling cards, close-ups of the board, you reacting silently, the deckbuilder app on your screen, walking shots, an opponent&rsquo;s POV.</li>
+<li><strong>Film &ldquo;in-betweens&rdquo;:</strong> silent transition moments — looking at the camera, smirking, raising a card, a shrug. These are gold in the edit.</li>
+</ol>
+<h3 id="6b-framing-rules">6b. Framing rules</h3>
+<ul>
+<li><strong>Eye-line slightly above lens.</strong> Slight upward camera angle is unflattering; slight downward (lens just above eye) is the &ldquo;selfie sweet spot.&rdquo;</li>
+<li><strong>Rule of thirds for talking head:</strong> eyes on the upper third line.</li>
+<li><strong>Headroom:</strong> small gap above the head, not a desert.</li>
+<li><strong>Hands in frame</strong> whenever possible — instantly more engaging than a floating head.</li>
+<li><strong>9:16 vertical</strong>, full sensor. Don&rsquo;t crop in post from a horizontal shot unless you have to.</li>
+<li><strong>Background depth.</strong> Avoid flat walls 6 inches behind your head. Step forward, give 4-6 feet of background depth — it looks cinematic instantly.</li>
+</ul>
+<h3 id="6c-angle-library-what-counts-as-a-new-angle">6c. Angle library — what counts as &ldquo;a new angle&rdquo;</h3>
+<p>You don&rsquo;t need a 5-location shoot. You need <strong>angle variety</strong> within 1-2 locations:</p>
+<ul>
+<li>Centered medium close-up (default A-roll)</li>
+<li>Slight off-axis left (30° rotation of the camera)</li>
+<li>Slight off-axis right</li>
+<li>Tighter close-up (punch-in)</li>
+<li>Wider shot (whole body, shows space)</li>
+<li>Over-the-shoulder (cards on table, board state)</li>
+<li>Top-down (hands, cards, dice)</li>
+<li>POV (what you see)</li>
+</ul>
+<p>That&rsquo;s 8 angles from one room. Most of Oren&rsquo;s videos use 3-4.</p>
+<h3 id="6d-lighting">6d. Lighting</h3>
+<ul>
+<li><strong>Window light is free and beautiful.</strong> Face the window, slight angle.</li>
+<li><strong>Avoid overhead light</strong> — raccoon eyes.</li>
+<li><strong>At night:</strong> one soft key light (any panel, even a ring light bounced off a wall), a touch of fill from a lamp or laptop screen.</li>
+<li><strong>Consistency matters more than quality.</strong> If your B-roll lighting doesn&rsquo;t match your A-roll lighting, the cuts feel wrong.</li>
+</ul>
+<h3 id="6e-audio">6e. Audio</h3>
+<p>Audio is the silent killer. Bad audio = instant skip.</p>
+<ul>
+<li><strong>Mic on-body</strong> (lavalier — Rode Wireless Go, DJI Mic, Hollyland Lark — pick one). Phone mic is fine for B-roll only.</li>
+<li><strong>Record indoors</strong> when possible. Soft furniture absorbs reverb.</li>
+<li><strong>Watch the levels.</strong> Aim for peaks around -6 to -12 dB. Clipping = unrecoverable.</li>
+</ul>
+<h3 id="6f-energy-delivery">6f. Energy delivery</h3>
+<p>This is where NPCFaizan dominates. Three knobs to turn:</p>
+<ol>
+<li><strong>Pace</strong> — talk 10-20% faster than feels natural. You&rsquo;ll think it sounds rushed; the viewer thinks it sounds confident.</li>
+<li><strong>Pitch variation</strong> — go up and down. Monotone = scroll.</li>
+<li><strong>Facial commitment</strong> — eyes wide on the hook, hard eye contact on the take, micro-smile on the payoff. Watch yourself back with sound off — does your face carry the video?</li>
+</ol>
+<hr />
+<h2 id="7-do-i-move-locations-every-2-3-sec-or-fix-it-in-edit-the-real-answer">7. &ldquo;Do I move locations every 2-3 sec or fix it in edit?&rdquo; — The Real Answer</h2>
+<p><strong>Both. But not equally.</strong> Here&rsquo;s the breakdown the way Cut30 actually teaches it:</p>
+<h3 id="the-8020-split">The 80/20 split</h3>
+<ul>
+<li><strong>~80% of your cuts come from the edit</strong> (B-roll over A-roll, punch-ins, text reveals, sound design, speed ramps, angle swaps within the same shoot).</li>
+<li><strong>~20% come from physically changing location/wardrobe.</strong></li>
+</ul>
+<p>You almost <strong>never</strong> film one sentence, walk somewhere new, film the next sentence, walk again. That&rsquo;s exhausting, hard to match, kills your performance energy, and is unnecessary because…</p>
+<h3 id="method-a-single-take-heavy-coverage-the-oren-default">Method A: Single take + heavy coverage (the Oren default)</h3>
+<ol>
+<li>Film the <strong>entire script</strong> in your best location, one continuous take. Do 3 takes. Pick the best.</li>
+<li>Film the <strong>same script</strong> again from 1-2 other angles in the same room. (You only need the angles that matter — usually 30-50% of the lines.)</li>
+<li>Film <strong>all your B-roll separately</strong> (hands, cards, board, reactions, props).</li>
+<li>In edit, cut between A-roll angles when you want a pattern interrupt without B-roll, and use B-roll over the audio everywhere else.</li>
+</ol>
+<p>This is how most &ldquo;30 cuts in 30 seconds&rdquo; videos are actually made. There are usually only 2-4 physical setups.</p>
+<h3 id="method-b-multi-location-shoot-the-walk-and-talk-style">Method B: Multi-location shoot (the &ldquo;walk and talk&rdquo; style)</h3>
+<p>Used when <strong>the location change is part of the story</strong> — &ldquo;I&rsquo;m at the LGS, I&rsquo;m in the car, I&rsquo;m at home opening packs.&rdquo; Here you do film a few seconds per location, <em>but</em> you still film each beat as a complete sentence and let the edit do the rapid-fire cutting.</p>
+<p>Rule of thumb: 1 location ≈ 1 beat of the script, not 1 cut.</p>
+<h3 id="method-c-pre-planned-blocking-npcfaizan-style">Method C: Pre-planned blocking (NPCFaizan style)</h3>
+<p>Faizan often has 2-3 iconic &ldquo;stations&rdquo; in one location (couch, kitchen counter, doorway). He films the same line from each station, then cuts between them in edit, which feels like teleportation. This is just Method A with intentional, repeated re-staging.</p>
+<h3 id="so-practically-for-a-45-second-riftbound-video">So practically, for a 45-second Riftbound video:</h3>
+<ul>
+<li>1 location, 3 angles</li>
+<li>Talking head: ~30-45 seconds of A-roll (one continuous take), then repeat key lines from angles B and C</li>
+<li>B-roll: ~60-90 seconds of raw footage (cards, hands, board, reactions, gameplay capture from screen)</li>
+<li>Edit: ~25-35 cuts assembled from above</li>
+</ul>
+<p>You film <em>more</em> total seconds than the final video, but you film in <strong>batches</strong>, not in 2-second snippets. That&rsquo;s the trick.</p>
+<hr />
+<h2 id="8-post-production-editing-the-cut30-way">8. Post-Production: Editing The Cut30 Way</h2>
+<h3 id="8a-the-edit-order">8a. The edit order</h3>
+<ol>
+<li><strong>Lay the spine.</strong> Drop your best A-roll take on the timeline. Cut out the breaths, &ldquo;ums,&rdquo; and pauses. This alone often removes 15-25% of the runtime.</li>
+<li><strong>Tighten ruthlessly.</strong> If a word doesn&rsquo;t add meaning, cut it. The &ldquo;frame frankenstein&rdquo; technique: cut between words, sometimes mid-word, to compress without losing the line.</li>
+<li><strong>Add coverage angles.</strong> Wherever the A-roll feels static for more than 2-3 seconds, jump to angle B or C.</li>
+<li><strong>Layer B-roll.</strong> Every noun you say, show that noun. &ldquo;[Champion X]&rdquo; → image/clip of Champion X. &ldquo;Combat&rdquo; → board clip. &ldquo;Hand&rdquo; → close-up of cards in hand.</li>
+<li><strong>Add text.</strong> Hook text full-screen on frame 1. Key terms popping on as you say them. Numbers on screen.</li>
+<li><strong>Sound design pass.</strong> Whooshes, dings, low-end booms on big moments, music bed underneath.</li>
+<li><strong>Color + final polish.</strong> Slight grade for consistency. Slight zoom-in keyframe to add subtle motion to static shots (&ldquo;Ken Burns&rdquo;).</li>
+</ol>
+<h3 id="8b-the-3-second-rule-properly-understood">8b. The 3-second rule, properly understood</h3>
+<p>It&rsquo;s not &ldquo;cut every 3 seconds no matter what.&rdquo; It&rsquo;s <strong>&ldquo;the screen should change every 2-3 seconds.&rdquo;</strong> A change can be:</p>
+<ul>
+<li>A hard cut</li>
+<li>A B-roll overlay</li>
+<li>A punch-in (15-25% scale up, same shot)</li>
+<li>New text appearing</li>
+<li>A graphic/element popping in</li>
+<li>A camera move (push-in, shake)</li>
+<li>A speed ramp (0.5x → 1x → 2x)</li>
+<li>A color/exposure shift on a beat</li>
+</ul>
+<p>Mix these. Don&rsquo;t always hard-cut. Variation in the <em>type</em> of interrupt is itself a pattern interrupt.</p>
+<h3 id="8c-the-j-cut-and-l-cut-your-secret-weapons">8c. The &ldquo;J-cut&rdquo; and &ldquo;L-cut&rdquo; — your secret weapons</h3>
+<ul>
+<li><strong>J-cut</strong>: audio from the next clip starts before the visual switches. Feels propulsive.</li>
+<li><strong>L-cut</strong>: audio from the previous clip continues over the next visual. Feels smooth.</li>
+</ul>
+<p>90% of your B-roll overlays should be L-cuts (you keep talking, B-roll shows what you&rsquo;re saying about). 90% of your hard cuts to a new beat should be J-cuts (next sentence starts a beat before the new shot appears).</p>
+<h3 id="8d-punch-ins-on-emphasis-words">8d. Punch-ins on emphasis words</h3>
+<p>When you say the most important word in a sentence (&ldquo;<strong>broken</strong>&rdquo;, &ldquo;<strong>banned</strong>&rdquo;, &ldquo;<strong>insane</strong>&rdquo;), punch in 15-25% on that frame. Subliminal emphasis. The viewer doesn&rsquo;t consciously notice; they feel it.</p>
+<h3 id="8e-speed-ramps-for-transitions">8e. Speed ramps for transitions</h3>
+<p>Speed-ramp into a cut (1x → 2x → 1x) to give it kinetic energy. Especially useful when moving from setup to payoff. Don&rsquo;t overdo it — 2-3 ramps per video max.</p>
+<hr />
+<h2 id="9-sound-design">9. Sound Design</h2>
+<p>Underrated. Sound design carries more retention than people realize.</p>
+<h3 id="stack-you-need">Stack you need</h3>
+<ul>
+<li><strong>Music bed:</strong> low-volume (-20 to -25 dB) instrumental. Match BPM to your delivery energy. NPCFaizan often uses high-BPM trap/phonk; Oren often uses lo-fi/cinematic. Pick what fits your persona.</li>
+<li><strong>Whooshes:</strong> on every hard cut or punch-in. Free packs everywhere.</li>
+<li><strong>Impacts/booms:</strong> on big claims, reveals, or the start of the payoff.</li>
+<li><strong>UI sounds:</strong> on text pops (subtle click, pop, or chime).</li>
+<li><strong>Risers:</strong> under the 2-3 seconds leading into the payoff.</li>
+</ul>
+<h3 id="ducking">Ducking</h3>
+<p>Always duck the music under your voice (-6 to -10 dB while talking, full when not). Most editors do this automatically.</p>
+<h3 id="voice-processing">Voice processing</h3>
+<ul>
+<li>Light compression (2:1, threshold around -18)</li>
+<li>High-pass at 80-100 Hz (cuts room rumble)</li>
+<li>Slight presence boost around 3-5 kHz</li>
+<li>A touch of de-esser</li>
+</ul>
+<p>Don&rsquo;t over-process. It should sound like you, just clearer.</p>
+<hr />
+<h2 id="10-on-screen-text">10. On-Screen Text</h2>
+<p>Text is its own retention tool. Rules:</p>
+<ol>
+<li><strong>Hook text</strong> appears with the first frame and stays for 2-3 seconds. Big, bold, top or middle of frame. Different color/style than your body text so it reads as the &ldquo;title.&rdquo;</li>
+<li><strong>Body text</strong> = the key 2-5 words of what you&rsquo;re currently saying. Appears on the word, leaves before the next word. Don&rsquo;t transcribe whole sentences.</li>
+<li><strong>Numbers, stats, names</strong> = always on screen when spoken.</li>
+<li><strong>Two text styles max.</strong> Pick a &ldquo;hook style&rdquo; and a &ldquo;body style&rdquo; and use only those. Consistency = brand.</li>
+<li><strong>Safe zones.</strong> Keep text out of the bottom 20% (caption area) and top 10% (UI). Center-frame for the hook, lower-third or above-mouth for body.</li>
+<li><strong>Contrast.</strong> White text with a black stroke or drop shadow always reads. Colored text only if you control the background.</li>
+</ol>
+<hr />
+<h2 id="11-the-npcfaizan-layer">11. The NPCFaizan Layer</h2>
+<p>What separates Faizan from a generic Cut30 student:</p>
+<h3 id="11a-character-as-a-moat">11a. Character as a moat</h3>
+<p>Faizan <em>is</em> a character. Same energy, same hairstyle, same wardrobe palette, same vocal cadence across videos. You can recognize him from the thumbnail with no caption. <strong>Decide who you are on camera before you film a single video.</strong> For a Riftbound creator, pick:</p>
+<ul>
+<li>A <strong>signature outfit element</strong> (a specific hat, jacket, shirt, chain — something recognizable in a thumbnail).</li>
+<li>A <strong>signature setting</strong> (a corner of your room, a specific store, a specific LGS table).</li>
+<li>A <strong>signature opener</strong> (&ldquo;Today on Riftbound…&rdquo;, a catchphrase, a hand gesture).</li>
+<li>A <strong>signature closer</strong> (a one-liner, a sign-off, a card slam).</li>
+</ul>
+<h3 id="11b-confidence-correctness">11b. Confidence &gt; correctness</h3>
+<p>Faizan delivers takes with 100% conviction whether or not he&rsquo;s right. People share confident takes; they ignore hedged ones. Cut &ldquo;I think,&rdquo; &ldquo;maybe,&rdquo; &ldquo;kind of,&rdquo; &ldquo;sort of,&rdquo; &ldquo;I could be wrong but…&rdquo; out of your script.</p>
+<h3 id="11c-opinion-as-content">11c. Opinion as content</h3>
+<p>Every video should have a <em>take.</em> &ldquo;Here&rsquo;s a card&rdquo; is not a video. &ldquo;Here&rsquo;s why this card is secretly the best in the set&rdquo; is a video. Your opinion is the differentiator — strategy guides exist; <em>your</em> opinion doesn&rsquo;t.</p>
+<h3 id="11d-high-bpm-delivery">11d. High BPM delivery</h3>
+<p>Faizan talks fast and the edit cuts faster. If your normal delivery is 150 wpm, push to 170-180 on camera. Then tighten further in the edit by cutting all breaths and dead space.</p>
+<h3 id="11e-the-reaction-face">11e. The &ldquo;reaction face&rdquo;</h3>
+<p>Faizan&rsquo;s eyes do half the work. Big eye reactions on hooks, hard eye contact on takes, micro-expressions on payoffs. Practice in a mirror; it feels stupid; it works.</p>
+<h3 id="11f-engagement-bait-done-right">11f. Engagement bait done right</h3>
+<p>Faizan ends with sharp, takeable opinions that beg a comment. Not &ldquo;what do you think?&rdquo; (low engagement) but &ldquo;and if you disagree, you&rsquo;re wrong.&rdquo; (high engagement, even from people who liked the video).</p>
+<hr />
+<h2 id="12-applying-all-of-this-to-riftbound">12. Applying All Of This To Riftbound</h2>
+<p>Riftbound is a TCG, which gives you a specific content vocabulary. Lean into it.</p>
+<h3 id="12a-riftbound-native-formats-that-map-to-cut30">12a. Riftbound-native formats that map to Cut30</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Hook</th>
+<th>Body</th>
+<th>Payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Card review</strong></td>
+<td>Bold claim about a single card</td>
+<td>3 reasons it&rsquo;s over/underrated</td>
+<td>Build/play tip</td>
+</tr>
+<tr>
+<td><strong>Deck tech</strong></td>
+<td>Win-rate or unusual archetype claim</td>
+<td>Key cards + how they interact</td>
+<td>Where to slot it / matchup notes</td>
+</tr>
+<tr>
+<td><strong>Combo showcase</strong></td>
+<td>&ldquo;This combo shouldn&rsquo;t be legal&rdquo;</td>
+<td>Step-by-step on the board</td>
+<td>The kill turn</td>
+</tr>
+<tr>
+<td><strong>Meta call</strong></td>
+<td>&ldquo;The meta is about to shift&rdquo;</td>
+<td>What&rsquo;s rising / falling</td>
+<td>What to play tomorrow</td>
+</tr>
+<tr>
+<td><strong>Mistake video</strong></td>
+<td>&ldquo;You&rsquo;re playing X wrong&rdquo;</td>
+<td>The 3 most common errors</td>
+<td>The correct play</td>
+</tr>
+<tr>
+<td><strong>Mulligan/sequencing</strong></td>
+<td>&ldquo;Most people punt this opener&rdquo;</td>
+<td>Walk the decision tree</td>
+<td>The right line</td>
+</tr>
+<tr>
+<td><strong>News/patch reaction</strong></td>
+<td>Card image + your face = thumbnail</td>
+<td>What changed + why it matters</td>
+<td>Your take on impact</td>
+</tr>
+<tr>
+<td><strong>Tier list</strong></td>
+<td>&ldquo;S-tier is wrong about [X]&rdquo;</td>
+<td>Defend your placement</td>
+<td>Final list reveal</td>
+</tr>
+<tr>
+<td><strong>Pack opening</strong></td>
+<td>Reaction to a pull</td>
+<td>Stakes / what you needed</td>
+<td>The hit (or the cope)</td>
+</tr>
+<tr>
+<td><strong>Stitch/duet</strong></td>
+<td>Quote a take</td>
+<td>&ldquo;Here&rsquo;s what they missed&rdquo;</td>
+<td>Your counter-take</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12b-riftbound-specific-b-roll-library-to-build-once-and-reuse-forever">12b. Riftbound-specific B-roll library to build once and reuse forever</h3>
+<p>Spend one afternoon shooting a B-roll bank you can pull from for every video:</p>
+<ul>
+<li>Cards being shuffled (top-down, side, close-up of fingers)</li>
+<li>A hand of cards being fanned</li>
+<li>Cards being slammed on the table</li>
+<li>A board state mid-game (from your POV and opponent&rsquo;s POV)</li>
+<li>Dice rolling</li>
+<li>A deck being cut</li>
+<li>Tokens being placed</li>
+<li>A Champion card close-up, multiple angles, each major Champion</li>
+<li>Sleeves being put on</li>
+<li>A binder being flipped</li>
+<li>The Riftbound logo / box on the table</li>
+<li>Your hands on the controller / mouse if there&rsquo;s a digital client</li>
+<li>Wide shots of your play space</li>
+</ul>
+<p>Label and organize these. A 10-minute B-roll session per week keeps your bank fresh.</p>
+<h3 id="12c-screen-capture-is-b-roll-too">12c. Screen capture is B-roll too</h3>
+<p>If there&rsquo;s a digital client or builder for Riftbound: record clean gameplay clips, deckbuilder UI, card hover-overs. These cut between A-roll seamlessly and visually communicate things words can&rsquo;t.</p>
+<h3 id="12d-card-images-on-screen">12d. Card images on screen</h3>
+<p>Standardize a template: card image pops up on the right or left third when you name the card. Subtle drop shadow, slight scale-up animation. Reuse this template across every video — it becomes part of your visual brand.</p>
+<h3 id="12e-thumbnail-for-reelsshortsyt">12e. Thumbnail (for Reels/Shorts/YT)</h3>
+<p>For Riftbound especially: <strong>card art + your reaction face + 2-4 words of text</strong>. The card tells the topic, your face tells the emotion, the text tells the take.</p>
+<h3 id="12f-series-and-recurring-formats">12f. Series and recurring formats</h3>
+<p>Alex Garcia&rsquo;s biggest leverage point. Pick 2-3 recurring formats and number them: &ldquo;Riftbound Daily #47&rdquo;, &ldquo;Underrated Cards: Episode 12.&rdquo; Recurring formats train both the algorithm and the audience. The audience knows what to expect; the algorithm knows where to push you.</p>
+<hr />
+<h2 id="13-common-mistakes-that-kill-retention">13. Common Mistakes That Kill Retention</h2>
+<ol>
+<li><strong>Slow hook.</strong> &ldquo;Hey guys what&rsquo;s up welcome back to my channel…&rdquo; — instant scroll. Get to the take by word 5.</li>
+<li><strong>No B-roll.</strong> A 45-second floating head with no visual variation drops off a cliff at second 7.</li>
+<li><strong>Too much B-roll.</strong> Hiding your face the whole video kills the parasocial bond. Aim for 50-60% face, 40-50% B-roll/coverage/graphics.</li>
+<li><strong>Hedging language.</strong> &ldquo;I think maybe this might be kind of good.&rdquo; Cut every qualifier.</li>
+<li><strong>Audio mismatch.</strong> A-roll and B-roll recorded in different rooms = jarring. Always re-use the A-roll audio under B-roll.</li>
+<li><strong>Text wall.</strong> Don&rsquo;t put your whole script on screen. 2-5 words per text element.</li>
+<li><strong>Monotone delivery.</strong> Even a great script dies in a monotone read. Re-record if your energy was flat.</li>
+<li><strong>Forgetting the payoff.</strong> Hooked them, opened a loop, never closed it. Always answer the question your hook asked.</li>
+<li><strong>CTA at the wrong place.</strong> &ldquo;Like and subscribe&rdquo; before the payoff = scroll. Soft CTA only after the payoff lands.</li>
+<li><strong>One video per concept.</strong> If a video pops, make 5 more in that format immediately. The algorithm is telling you what your audience wants.</li>
+<li><strong>Filming when you&rsquo;re not on.</strong> Energy can&rsquo;t be faked in the edit. If you&rsquo;re flat, reshoot.</li>
+<li><strong>Posting then disappearing.</strong> Reply to every comment in the first 2 hours. Comment activity = algorithmic signal.</li>
+</ol>
+<hr />
+<h2 id="14-the-weekly-production-system">14. The Weekly Production System</h2>
+<p>Alex Garcia&rsquo;s biggest contribution: don&rsquo;t film one video at a time. Batch.</p>
+<h3 id="weekly-schedule-example">Weekly schedule (example)</h3>
+<ul>
+<li><strong>Monday — Ideation.</strong> 30-60 minutes. Mine comments, scroll your saved folder, write 7-14 hooks. Pick the best 5-7.</li>
+<li><strong>Tuesday — Scripting.</strong> 60-90 minutes. Write all 5-7 scripts (beat lists, not paragraphs). Read each one out loud.</li>
+<li><strong>Wednesday — Shoot day.</strong> 2-3 hours. Set up once, film all 5-7 talking heads back-to-back, then film all B-roll. Wardrobe change once or twice if you want visual variety across the week.</li>
+<li><strong>Thursday/Friday — Edit.</strong> Edit 2-3 videos per day. Use templates so you&rsquo;re not rebuilding every time.</li>
+<li><strong>Daily — Post + engage.</strong> Post on a consistent time. Reply to comments for the first 2 hours.</li>
+</ul>
+<p>This protocol gets you to 5-7 videos/week sustainably, which is roughly the minimum for fast growth on short-form.</p>
+<h3 id="templates-to-build-once">Templates to build once</h3>
+<ul>
+<li>Project template in your editor with: text styles preset, sound effects preset, music bed slot, color preset, card-popup template, hook-text template.</li>
+<li>B-roll bin organized by category.</li>
+<li>Caption template (hook + 2-3 hashtags + 1 question).</li>
+<li>Cover/thumbnail template.</li>
+</ul>
+<hr />
+<h2 id="15-gear-minimum-viable-setup-pro">15. Gear: Minimum Viable Setup → Pro</h2>
+<h3 id="minimum-phone-first">Minimum (phone-first)</h3>
+<ul>
+<li><strong>Camera:</strong> iPhone (any 12+) or recent Android. Shoot 4K 30fps vertical.</li>
+<li><strong>Mic:</strong> $25 phone-clip lav, or a DJI Mic 2.</li>
+<li><strong>Light:</strong> a window. Or a $20 panel.</li>
+<li><strong>Tripod:</strong> any cheap tripod with phone clamp. A flexible &ldquo;octopus&rdquo; tripod is great for desk-level shots.</li>
+<li><strong>Editor:</strong> CapCut (mobile or desktop, free), or Premiere/DaVinci Resolve if you want more.</li>
+</ul>
+<h3 id="mid-tier-500">Mid-tier (~$500)</h3>
+<ul>
+<li>Mirrorless camera (Sony ZV-E10, Canon R50) with kit lens</li>
+<li>Wireless lav (DJI Mic 2, Rode Wireless Go II)</li>
+<li>One soft key light (Aputure MC, Godox SL60)</li>
+<li>Tripod with smooth pan head</li>
+</ul>
+<h3 id="pro">Pro</h3>
+<ul>
+<li>Full-frame mirrorless (Sony FX3, Sony A7S III, Canon R6 II)</li>
+<li>Two lights (key + hair/background)</li>
+<li>Shotgun + lav combo</li>
+<li>Multiple lenses (35mm prime for A-roll, 50mm or 85mm for tight B-roll)</li>
+</ul>
+<p><strong>Important:</strong> Gear past the minimum tier produces marginal returns. NPCFaizan blew up on a phone. Faizan-level energy on a phone beats studio-grade gear with flat energy every time.</p>
+<hr />
+<h2 id="16-posting-captions-thumbnails-analytics">16. Posting, Captions, Thumbnails, Analytics</h2>
+<h3 id="16a-caption-strategy">16a. Caption strategy</h3>
+<ul>
+<li><strong>Caption is a second hook.</strong> Mirror or extend the hook in text. &ldquo;[Champion X] is broken — here&rsquo;s the combo nobody&rsquo;s playing →&rdquo;</li>
+<li>1-2 hashtags max on TikTok (#Riftbound + one specific). IG/Shorts can take 3-5.</li>
+<li>End with a question to drive comments: &ldquo;Is this banned by next patch?&rdquo;</li>
+</ul>
+<h3 id="16b-posting-cadence">16b. Posting cadence</h3>
+<ul>
+<li>1/day if you can sustain; 4-5/week minimum for growth.</li>
+<li>Same time each day (the algorithm learns your audience window).</li>
+<li>Best windows are typically morning (7-9am) and evening (7-10pm) viewer-local time, but check your own analytics.</li>
+</ul>
+<h3 id="16c-thumbnails-reelsshorts">16c. Thumbnails (Reels/Shorts)</h3>
+<p>Big face + card art + 2-4 word text. Avoid logos and watermarks in the thumbnail safe zone.</p>
+<h3 id="16d-analytics-to-actually-watch">16d. Analytics to actually watch</h3>
+<ul>
+<li><strong>Average watch time</strong> — the only metric that matters for the algorithm.</li>
+<li><strong>Watch percentage</strong> — anything over 100% means people are looping.</li>
+<li><strong>Retention graph shape</strong> — find the cliff. Fix that beat in your next video.</li>
+<li><strong>Hook hold (3-second view rate)</strong> — under 40% = your hook needs work.</li>
+<li><strong>Shares</strong> — best leading indicator of virality. Engineered by sharp takes and &ldquo;send this to your friend who plays X&rdquo; framing.</li>
+<li><strong>Saves</strong> — high saves = useful content. Lean into educational formats if this is your strength.</li>
+</ul>
+<p>Don&rsquo;t watch follower count. Watch the retention graph.</p>
+<hr />
+<h2 id="tldr-the-12-commandments">TL;DR — The 12 Commandments</h2>
+<ol>
+<li>The first 3 seconds decide everything.</li>
+<li>Visual + audio + text hook, stacked.</li>
+<li>Write in beats, not paragraphs. One beat = one visual change.</li>
+<li>Replace &ldquo;and then&rdquo; with &ldquo;but&rdquo; and &ldquo;therefore.&rdquo;</li>
+<li>Film talking head in long takes; film B-roll separately; assemble in edit.</li>
+<li>The screen must change every 2-3 seconds (cut, B-roll, punch-in, text, sound).</li>
+<li>Show every noun you say.</li>
+<li>Be a recognizable character — outfit, setting, opener, closer.</li>
+<li>Strong, confident, contrarian takes. No hedging.</li>
+<li>Sound design and on-screen text are not optional.</li>
+<li>Batch shoot, post daily, reply to comments for the first 2 hours.</li>
+<li>The only metric that matters is average watch time. Optimize the retention graph, not your follower count.</li>
+</ol>
+<hr />
+<p><em>This guide synthesizes the publicly observable principles of Cut30 (Oren John, Colin Landforce, Alex Garcia) and NPCFaizan into a working playbook. Treat it as a starting framework — your edge will come from how you adapt it to your specific Riftbound voice.</em></p>
+</main>
+
+<button id="toc-btn" aria-label="Table of contents">☰</button>
+<button id="top-btn" aria-label="Back to top">↑</button>
+<div id="toc-backdrop"></div>
+<aside id="toc-drawer">
+<h3>Contents</h3>
+<ol><li><a href="#table-of-contents">Table of Contents</a></li><li><a href="#1-the-core-philosophy">1. The Core Philosophy</a></li><li><a href="#2-the-cut30-framework-in-one-page">2. The Cut30 Framework in One Page</a></li><li><a href="#3-pre-production-concept-script">3. Pre-Production: Concept → Script</a></li><li><a href="#4-the-hook-first-3-seconds">4. The Hook (First 3 Seconds)</a></li><li><a href="#5-retention-architecture-seconds-3end">5. Retention Architecture (Seconds 3–End)</a></li><li><a href="#6-production-how-to-actually-film">6. Production: How To Actually Film</a></li><li><a href="#7-do-i-move-locations-every-2-3-sec-or-fix-it-in-edit-the-real-answer">7. "Do I move locations every 2-3 sec or fix it in edit?" — The Real Answer</a></li><li><a href="#8-post-production-editing-the-cut30-way">8. Post-Production: Editing The Cut30 Way</a></li><li><a href="#9-sound-design">9. Sound Design</a></li><li><a href="#10-on-screen-text">10. On-Screen Text</a></li><li><a href="#11-the-npcfaizan-layer">11. The NPCFaizan Layer</a></li><li><a href="#12-applying-all-of-this-to-riftbound">12. Applying All Of This To Riftbound</a></li><li><a href="#13-common-mistakes-that-kill-retention">13. Common Mistakes That Kill Retention</a></li><li><a href="#14-the-weekly-production-system">14. The Weekly Production System</a></li><li><a href="#15-gear-minimum-viable-setup-pro">15. Gear: Minimum Viable Setup → Pro</a></li><li><a href="#16-posting-captions-thumbnails-analytics">16. Posting, Captions, Thumbnails, Analytics</a></li><li><a href="#tldr-the-12-commandments">TL;DR — The 12 Commandments</a></li></ol>
+</aside>
+
+<script>
+(function(){
+  var btn = document.getElementById('toc-btn');
+  var drawer = document.getElementById('toc-drawer');
+  var backdrop = document.getElementById('toc-backdrop');
+  function close(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+  function open(){ drawer.classList.add('open'); backdrop.classList.add('open'); }
+  btn.addEventListener('click', function(){
+    drawer.classList.contains('open') ? close() : open();
+  });
+  backdrop.addEventListener('click', close);
+  drawer.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') close();
+  });
+
+  var topBtn = document.getElementById('top-btn');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 600) topBtn.classList.add('show');
+    else topBtn.classList.remove('show');
+  });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
