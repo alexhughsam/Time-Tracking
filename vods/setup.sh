@@ -13,12 +13,14 @@ if [[ "$(uname)" == "Darwin" ]]; then
   }
   echo "==> Installing yt-dlp and ffmpeg via Homebrew"
   brew install yt-dlp ffmpeg
+  echo "==> Installing anthropic Python SDK (for auto-detection)"
+  python3 -m pip install --user --upgrade anthropic
 elif have apt-get; then
   echo "==> Installing yt-dlp and ffmpeg via apt"
   sudo apt-get update
   sudo apt-get install -y ffmpeg python3-pip
   # yt-dlp moves fast; pip gets the latest, which matters for YouTube changes.
-  python3 -m pip install --user --upgrade yt-dlp
+  python3 -m pip install --user --upgrade yt-dlp anthropic
   echo "Make sure ~/.local/bin is on your PATH."
 else
   echo "Unsupported OS. Install yt-dlp and ffmpeg manually:" >&2

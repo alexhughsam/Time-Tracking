@@ -6,11 +6,35 @@ Workflow for turning a 4-hour YouTube VOD into per-matchup MP4 clips you can wat
 
 ```bash
 cd vods
-./setup.sh        # installs yt-dlp + ffmpeg (macOS brew or Debian/Ubuntu apt)
-chmod +x clip-vod.sh setup.sh
+./setup.sh        # installs yt-dlp, ffmpeg, anthropic SDK
+chmod +x clip-vod.sh auto-clip.sh setup.sh
 ```
 
-## Cutting up a VOD
+For auto-detection (recommended), set your Anthropic key:
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+```
+
+## Fully automatic (just give it the link)
+
+```bash
+./auto-clip.sh "https://youtu.be/VIDEO_ID"
+```
+
+This figures out the matches for you. Under the hood:
+
+1. **YouTube chapters first** — if the VOD has chapter markers (most tournament VODs do), each chapter becomes a clip. Free, perfect.
+2. **Otherwise, transcript + Claude** — pulls the auto-subtitles and asks Claude (Haiku, ~$0.05 per 4h VOD) to identify matches from commentary cues like "game one", "GG", "next up", deck intros, etc.
+
+It writes `auto-clips.txt` and then immediately runs the clipper. Add `--review` if you want to eyeball/edit the timestamps before clipping kicks off:
+
+```bash
+./auto-clip.sh "https://youtu.be/VIDEO_ID" --review
+```
+
+Caveats: auto-detection is a best-effort heuristic. If the VOD has no chapters and no captions (rare), or the commentary doesn't clearly mark match boundaries, you'll need to fall back to the manual flow below. Always sanity-check the generated file once or twice until you trust it.
+
+## Manual (you provide the timestamps)
 
 1. Watch enough of the VOD (or skim the chapters/timestamps in the description) to jot down where each matchup starts and ends.
 2. Copy `example-clips.txt` to e.g. `tournament-2026-05-18.txt` and fill in your timestamps:
@@ -51,3 +75,4 @@ Verify offline playback **before** you fly: enable airplane mode and open one cl
 - Use a permanent `clips.txt` per tournament so you can re-run if you tweak timestamps.
 - For VODs with chapter markers, run `yt-dlp --print "%(chapters)j" <url>` to dump chapter timestamps as JSON, then translate them into a clip list.
 - If a clip starts/ends slightly off, the cuts use `--force-keyframes-at-cuts` so they're frame-accurate; bump the timestamps by a few seconds and re-run just that line.
+- To regenerate just the clip list without re-clipping: `python3 auto-detect.py <url> -o my-clips.txt`.
