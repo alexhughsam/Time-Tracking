@@ -1,0 +1,11 @@
+# Riftbound VOD clip list — one clip per line.
+# Columns: START_TIME  END_TIME  MATCHUP_NAME
+# Times accept H:MM:SS or HH:MM:SS. Name becomes the filename (no spaces).
+#
+# Example for a 4-hour stream:
+
+00:08:15  00:35:42  r1-game1-jinx-aggro-vs-yasuo-control
+00:36:00  01:02:30  r1-game2-jinx-aggro-vs-yasuo-control
+01:15:00  01:45:00  r2-game1-viktor-combo-vs-ahri-tempo
+02:30:00  03:05:00  semifinals-game1
+03:10:00  03:48:00  semifinals-game2
