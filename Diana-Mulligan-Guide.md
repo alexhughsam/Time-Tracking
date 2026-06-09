@@ -21,9 +21,7 @@ Mulligan and priority notes by matchup, compiled from the coaching session with 
 
 ---
 
-## Inelia
-
-> Annoying piece of sh*t in every game!!
+## Irelia
 
 - **Hard Bargain.**
 - **Starcrossed** — keep most of the time.
@@ -60,7 +58,7 @@ Mulligan and priority notes by matchup, compiled from the coaching session with 
 
 - **Gust** — high high prio.
 - **2-drop** — important!
-- **Vex (4-cost)** — high prio, go next looser.
+- **Vex (4-cost)** — high prio.
 - **Hard Bargain** — high prio.
 - **Moonfall** — high prio.
 
@@ -96,8 +94,6 @@ Going second, keep Gust / Bargain / Moonfall. **Mulligan if no unit.**
 
 ## Aurora
 
-> Close eyes and pray.
-
 - **Gear hate** — obvious.
 - **Units** — most important!
 - **Flash** — priority.
@@ -124,7 +120,7 @@ Going second, keep Gust / Bargain / Moonfall. **Mulligan if no unit.**
 - **Starcrossed** — not too crazy, but good against Kai'Sa (Forerunner).
 - **Turn to Dust** — good against Pack Pyke.
 - Go second; Diana is fine even with Deadly Flourish being a known card in the deck.
-- Game 1, abandon Hall (make them horsebet?) — the buff helps keep units alive.
+- Game 1, abandon Hall — the buff helps keep units alive.
 
 ---
 
